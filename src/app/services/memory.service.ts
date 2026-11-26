@@ -36,6 +36,7 @@ export class Memory {
                 amountOfItems: 25,
                 itemsPerRow: 5,
                 itemsEditable: true,
+                websocketUrl: ''
             };
         }
     }

@@ -7,6 +7,7 @@ import {CurrencyPipe, NgStyle} from "@angular/common";
 import {Router} from "@angular/router";
 import {CalculationItem} from "../../models/calculation";
 import {DialogService, DialogTable} from "../dialog/dialog.service";
+import { WebsocketService } from '../../services/websocket.service';
 
 @Component({
     selector: 'app-item-table',
@@ -34,7 +35,12 @@ export class ItemTable {
         minimumFractionDigits: 2,
     });
 
-    constructor(protected storage: Memory, private router: Router, private dialog: DialogService) {
+    constructor(
+        protected storage: Memory,
+        private router: Router,
+        private dialog: DialogService,
+        private websocket: WebsocketService
+    ) {
         this.items = storage.getItems();
         this.config = storage.getConfig();
         if (this.items.length > this.config.amountOfItems)
@@ -55,7 +61,9 @@ export class ItemTable {
     }
 
     get price() {
-        return this.items.map(item => (item.details?.price ?? 0) * (item.amount ?? 0)).reduce((prev, curr) => prev + curr);
+        const result = this.items.map(item => (item.details?.price ?? 0) * (item.amount ?? 0)).reduce((prev, curr) => prev + curr);
+        this.websocket.send(JSON.stringify({price: this.formatEuro(result)}));
+        return result;
     }
 
     holdItem(item: Item) {

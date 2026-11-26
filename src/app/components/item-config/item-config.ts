@@ -9,7 +9,7 @@ import { DialogService } from '../dialog/dialog.service';
     selector: 'app-item-config', imports: [ReactiveFormsModule, FormsModule], templateUrl: './item-config.html', standalone: true, styleUrl: './item-config.css'
 })
 export class ItemConfig {
-    private items: Item[];
+    private readonly items: Item[];
 
     constructor(
         private storage: Memory,

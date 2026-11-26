@@ -1,5 +1,5 @@
 <div class="body">
-    <div class="flex-col" style="gap: 15px">
+    <div class="flex-col" style="gap: 15px; width: 70%">
         <div class="flex-col flex-center">
             <label>Gesamtmenge Kacheln:</label>
             <input type="number" [(ngModel)]="config.amountOfItems">
@@ -7,6 +7,10 @@
         <div class="flex-col flex-center">
             <label>Anzahl Kacheln pro Reihe:</label>
             <input type="number" [(ngModel)]="config.itemsPerRow">
+        </div>
+        <div class="flex-col flex-center">
+            <label>Websocket URL:</label>
+            <input type="url" placeholder="e.g. https://example.com" [(ngModel)]="config.websocketUrl">
         </div>
         <div class="flex-col flex-center">
             <label>Sind Kacheln bearbeitbar:</label>
